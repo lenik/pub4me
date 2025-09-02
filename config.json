@@ -1,0 +1,108 @@
+{
+  "platforms": {
+    "twitter": {
+      "enabled": false,
+      "bearer_token": ""
+    },
+    "medium": {
+      "enabled": false,
+      "integration_token": ""
+    },
+    "mastodon": {
+      "enabled": false,
+      "instance": "https://mastodon.social",
+      "access_token": ""
+    },
+    "reddit": {
+      "enabled": false,
+      "client_id": "",
+      "client_secret": "",
+      "username": "",
+      "password": ""
+    },
+    "linkedin": {
+      "enabled": false,
+      "access_token": ""
+    },
+    "facebook": {
+      "enabled": false,
+      "access_token": "",
+      "page_id": ""
+    },
+    "instagram": {
+      "enabled": false,
+      "access_token": "",
+      "business_account_id": ""
+    },
+    "pinterest": {
+      "enabled": false,
+      "access_token": "",
+      "board_id": ""
+    },
+    "tiktok": {
+      "enabled": false,
+      "access_token": ""
+    },
+    "youtube": {
+      "enabled": false,
+      "access_token": ""
+    },
+    "telegram": {
+      "enabled": false,
+      "bot_token": "",
+      "chat_id": ""
+    },
+    "wordpress": {
+      "enabled": false,
+      "access_token": "",
+      "site_id": ""
+    },
+    "substack": {
+      "enabled": false,
+      "api_key": "",
+      "publication_id": ""
+    },
+    "squarespace": {
+      "enabled": false,
+      "api_key": "",
+      "site_id": ""
+    },
+    "wix": {
+      "enabled": false,
+      "api_key": "",
+      "site_id": ""
+    },
+    "blogger": {
+      "enabled": false,
+      "api_key": "",
+      "blog_id": ""
+    },
+    "hubpages": {
+      "enabled": false,
+      "username": "",
+      "password": ""
+    }
+  },
+  "third_party": {
+    "buffer": {
+      "enabled": false,
+      "access_token": ""
+    },
+    "ayrshare": {
+      "enabled": false,
+      "api_key": ""
+    },
+    "hootsuite": {
+      "enabled": false,
+      "access_token": ""
+    }
+  },
+  "settings": {
+    "query_interval": "24h",
+    "input_directory": "input",
+    "output_directory": "output",
+    "log_directory": "logs",
+    "max_retries": 3,
+    "retry_delay": 5
+  }
+}

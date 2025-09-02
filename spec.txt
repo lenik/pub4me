@@ -1,0 +1,115 @@
+Markdown Auto-Publish & Interaction Tracker Tool Specification
+
+⸻
+
+1. Overview
+
+An automated tool for publishing Markdown content across multiple online platforms, including social media, blogging platforms, and decentralized networks. Supports API-based publishing (preferred) or web automation if API is unavailable. It extracts metadata from Markdown, submits content appropriately, logs publishing outcomes, tracks engagement (likes, comments, shares), and saves activity reports per document.
+
+2. Supported Platforms
+	•	Social Networks (via API): Twitter/X, Facebook (including Instant Articles), Instagram, LinkedIn, Reddit, Pinterest, TikTok, YouTube, Telegram.
+	•	Blogging/newsletter platforms: Medium, Substack, WordPress.com, Squarespace, Wix, Blogger, HubPages.
+	•	Third-party multi-platform APIs: Ayrshare, Buffer, Hootsuite, HubSpot, SocialOomph.
+	•	Federated / Decentralized Networks (ActivityPub): Mastodon, Pleroma, Lemmy, Misskey.
+	•	News outlet APIs: The Guardian, NYTimes, Reuters, AP, etc. (for content distribution / syndication).
+
+3. Markdown Document Format
+
+    Each Markdown contains front-matter (Like HTTP Header) with metadata:
+
+    title: Title of Article
+    author: Author Name
+    date: 2025-09-02
+    tags: automation, markdown, publishing
+    keywords: auto-publish, API
+    platforms: Twitter, Medium, Mastodon
+
+    # Your content starts here…
+
+    Markdown body...
+
+4. Architecture & Modules
+    •	4.1 Parser Module: Reads Markdown, extracts metadata, validates required fields.
+    •	4.2 Formatter Module: Converts Markdown to format required per platform:
+        •	Markdown-native: Reddit, Mastodon
+        •	HTML conversion: Medium, WordPress
+        •	Shortened text / chunking: Twitter/X, Telegram
+        •	Rich post structures: Facebook, LinkedIn, Substack
+        •	Third-party aggregator formatting: via Ayrshare/Buffer APIs
+    •	4.3 Publishing Module:
+        •	Use platform-native APIs (OAuth, REST) where possible.
+        •	Fallback to web automation (Selenium, Playwright) for non-API cases.
+        •	After each publish, generate filename.log recording platform, timestamp, status, URL.
+    •	4.4 Interaction Query Module:
+        •	Periodic or on-demand fetch of engagement metrics (likes, views, comments, shares).
+        •	Capture comment trees (nested replies) when possible.
+        •	Save results in filename.status (structured format, e.g., JSON).
+    •	4.5 Logging & Status File Formats:
+        •	Log file (.log):
+
+                [2025-09-02T10:30:00] Twitter: SUCCESS – https://twitter.com/…/status/…
+                [2025-09-02T10:32:15] Medium: FAILED – "Authentication error"
+
+        •	Status file (.status):
+
+                {
+                    "Twitter": {
+                        "url": "...",
+                        "likes": 123,
+                        "retweets": 45,
+                        "comments": 7,
+                        "comment_tree": [...nested comments...]
+                    },
+                    "Medium": {
+                        "url": "...",
+                        "claps": 67,
+                        "responses": 3
+                    },
+                    "Mastodon": {
+                        "url": "...",
+                        "likes": 34,
+                        "reblogs": 5,
+                        "replies": [...],
+                    }
+                }
+
+
+
+5. Configuration & Security
+    •	config.json:
+
+            {
+              "twitter_api_key": "...",
+              "medium_integration_token": "...",
+              "mastodon_instance": "https://mastodon.social",
+              "api_credentials": {
+                "facebook": { ... },
+                "instagram": { ... }
+              },
+              "third_party": {
+                "buffer_token": "...",
+                "ayrshare_key": "..."
+              },
+              "query_interval": "24h"
+            }
+
+
+	•	Secure storage of API keys/tokens (e.g., encrypted vault).
+
+6. Workflow
+	1.	Place Markdown files in input/.
+	2.	Tool parses metadata.
+	3.	For each platforms entry:
+            •	Format content.
+            •	Publish via API or automate.
+            •	Append to .log.
+	4.	On schedule or demand, fetch metrics → write .status.
+	5.	Provide CLI commands: e.g., publish, status, all.
+
+7. Extensibility
+	•	Multi-language publishing (i18n/translation).
+	•	Scheduled posting (cron-based scheduler).
+	•	Analytics dashboard (trend visualizations).
+	•	Templates and content snippets.
+	•	Plug-in support for new platforms.
+
